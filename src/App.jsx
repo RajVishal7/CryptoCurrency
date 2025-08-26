@@ -4,17 +4,20 @@ import { Route, Routes } from 'react-router-dom'
 import Home from './Pages/Home/Home'
 import Coin from './Pages/Coin/Coin'
 import Footer from './Components/Footer/Footer'
+import { AuthProvider } from './Context/AuthContext'
 
 const App = () => {
   return (
-    <div className='app'>
-      <Navbar/>
-      <Routes>
-        <Route path='/' element={<Home/>}/>
-        <Route path='/coin/:coinId' element={<Coin/>}/>
-      </Routes>
-      <Footer/>
-    </div>
+    <AuthProvider>
+      <div className='app'>
+        <Navbar/>
+        <Routes>
+          <Route path='/' element={<Home/>}/>
+          <Route path='/coin/:coinId' element={<Coin/>}/>
+        </Routes>
+        <Footer/>
+      </div>
+    </AuthProvider>
   )
 }
 
