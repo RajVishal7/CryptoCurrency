@@ -27,12 +27,12 @@ const Navbar = () => {
         break;
       }
       case "eur": {
-        setCurrency({ name: "usd", symbol: "€" });
+        setCurrency({ name: "eur", symbol: "€" });
         break;
       }
 
       case "inr": {
-        setCurrency({ name: "usd", symbol: "₹" });
+        setCurrency({ name: "inr", symbol: "₹" });
         break;
       }
       default: {
@@ -75,10 +75,11 @@ return (
     <img src={logo} alt=' ' className='logo' />
     </Link>
     <ul>
-      <Link to={'/'}><li>Home</li></Link>
-      <li>Features</li>
-      <li>pricing</li>
-      <li>Blog</li>
+      <Link to={'/dashboard'}><li>Dashboard</li></Link>
+      <Link to={'/home'}><li>Home</li></Link>
+      <Link to={'/features'}><li>Features</li></Link>
+      <Link to={'/pricing'}><li>Pricing</li></Link>
+      <Link to={'/blog'}><li>Blog</li></Link>
     </ul>
     <div className='nav-right'>
       <select onChange={currencyHandler}>
